@@ -48,7 +48,7 @@
       <p>So what is CIRVEX? The easiest way I can explain it is this. It gives software agents useful tools without handing them the keys to everything. I call those tools Chips. A Chip is a small piece of reusable software with one job and clear limits. It says what information it may read, what action it may take, how much money it may use and what result it must return.</p>
       <p>I am working toward an Elysium version of CIRVEX, with PYHE as the planned settlement token. The design gives Chips a shared registry, records the permission used for each job and settles payment when the work is complete. The actual work can still run locally, so private information does not need to be placed onchain just to prove that something happened.</p>
       <p>Say an agent needs to find a price, place an order or publish a file. Today that often means trusting a large application with broad access. With CIRVEX, it installs only the Chip needed for that job. A Machine checks the permission, runs the code locally and produces a receipt. Private data can stay on the machine. The receipt shows which code ran, which permission was used, what it cost and whether it finished.</p>
-      <p>The board on the left illustrates that process using the original prototype. Each component represents a real part of an execution, from reading the Chip manifest and checking authority to running the code, recording the receipt and settling the cost. Hover over a component to see its responsibility, then select it to jump to the exact instruction below. I want the interface to make the system inspectable before asking anyone to trust it.</p>
+      <p>The board on the left illustrates the Elysium design. Each component represents a real part of an execution, from reading the Chip manifest and checking authority to running the code, recording the receipt and settling the cost. Hover over a component to see its responsibility, then select it to see the corresponding code in the prototype archive. I want the interface to make the system inspectable before asking anyone to trust it.</p>
       <p>I do not know yet whether this becomes a protocol, a useful developer tool or simply a better experiment. This time I would rather earn attention by making the work understandable and useful first.</p>
     </div>
     <div class="dev-note-footer">
@@ -58,8 +58,8 @@
 
   <div class="runtime-board" aria-label="Interactive CIRVEX execution architecture">
     <div class="board-topline">
-      <span><i></i> CVX-S01 / PROTOTYPE ACCOUNT FLOW / SOURCE MAPPED</span>
-      <b>PDA ACCOUNTS / SPL TOKEN / ANCHOR</b>
+      <span><i></i> CVX-E01 / ELYSIUM ARCHITECTURE</span>
+      <b>SMART CONTRACTS / ERC-20 / ELYSIUM</b>
     </div>
     <div class="board-grid" aria-hidden="true"></div>
     <div class="engineering-overlay" aria-hidden="true">
@@ -96,7 +96,7 @@
     </button>
     <button class="runtime-chip hardware-ic chip-registry" data-module="registry" data-symbol="pub fn create_chip" data-runtime-step="1" data-open="programs/firmware/src/lib.rs">
       <i class="pin-one"></i><span class="ic-notch"></span>
-      <small>U03 / IDENTITY</small><b>CHIP REGISTRY</b><em>PDA / REVISION</em>
+      <small>U03 / IDENTITY</small><b>CHIP REGISTRY</b><em>CHIP ID / REVISION</em>
       <span class="ic-led"></span><span class="chip-index">03</span>
     </button>
     <button class="runtime-chip hardware-ic chip-kernel" data-module="policy" data-symbol="pub fn install_chip" data-runtime-step="2" data-open="programs/firmware/src/lib.rs">
@@ -114,12 +114,12 @@
     </button>
     <button class="runtime-chip hardware-ic chip-receipt" data-module="receipt" data-symbol="pub struct Receipt" data-runtime-step="4" data-open="programs/firmware/src/lib.rs">
       <i class="pin-one"></i><span class="ic-notch"></span>
-      <small>U04 / ACCOUNT</small><b>RECEIPT</b><em>UNIQUE PDA</em>
+      <small>U04 / ACCOUNT</small><b>RECEIPT</b><em>UNIQUE INVOCATION</em>
       <span class="ic-led"></span><span class="chip-index">04</span>
     </button>
     <button class="runtime-chip hardware-ic chip-settlement" data-module="settlement" data-symbol="pub fn settle" data-runtime-step="5" data-open="programs/firmware/src/lib.rs">
       <i class="pin-one"></i><span class="ic-notch"></span>
-      <small>U05 / SPL TOKEN</small><b>SETTLEMENT</b><em>ONE TIME</em>
+      <small>U05 / ERC-20</small><b>SETTLEMENT</b><em>ONE TIME</em>
       <span class="ic-led"></span><span class="chip-index">05</span>
     </button>
 
@@ -138,7 +138,7 @@
       <small>U12</small><b>INSTALL CHECK</b><em>REVISION CHECK</em><span class="ic-led"></span>
     </button>
     <button class="runtime-chip aux-ic aux-nonce" data-module="nonce-guard" data-symbol="pub struct RecordReceipt" data-open="programs/firmware/src/lib.rs">
-      <small>U20</small><b>INVOCATION PDA</b><em>REPLAY DENY</em><span class="ic-led"></span>
+      <small>U20</small><b>INVOCATION ID</b><em>REPLAY DENY</em><span class="ic-led"></span>
     </button>
     <button class="runtime-chip aux-ic aux-selector" data-module="account-boundary" data-symbol="pub struct Settle" data-open="programs/firmware/src/lib.rs">
       <small>U21</small><b>ACCOUNT BOUNDARY</b><em>OWNER / MINT</em><span class="ic-led"></span>
@@ -165,10 +165,10 @@
       <small>U60</small><b>ERROR GUARD</b><em>FAIL CLOSED</em><span class="ic-led"></span>
     </button>
     <div class="board-telemetry">
-      <span>CLK <b>PDA</b></span>
+      <span>REGISTRY <b>EVM</b></span>
       <span>PIPELINE <b id="runtimeStage">VERIFYING INPUT</b></span>
       <span>BUDGET <b id="runtimeLoad">BOUNDED</b></span>
-      <span>SETTLE <b>SPL TOKEN</b></span>
+      <span>SETTLE <b>ERC-20</b></span>
     </div>
   </div>
 </section>
@@ -178,38 +178,38 @@
       <header class="repo-head">
         <span class="mark"><img src="./assets/cirvex-logo.png?v=1" alt="CIRVEX logo"></span>
         <div><small>EXECUTABLE CAPABILITY WAFER</small><h1>CIRVEX / S0</h1></div>
-        <div class="repo-actions"><em>TESTED BUILD</em><button data-open="programs/firmware/src/lib.rs">OPEN PROGRAM</button></div>
+        <div class="repo-actions"><em>PROTOTYPE ARCHIVE</em><button data-open="programs/firmware/src/lib.rs">OPEN ARCHIVE</button></div>
       </header>
-      <div class="repo-meta"><span><i></i>WAFER ACTIVE</span><span>REV 0.1</span><span>SOLANA PROGRAM / CI VERIFIED</span></div>
+      <div class="repo-meta"><span><i></i>SOURCE ARCHIVE</span><span>REV 0.1</span><span>LEGACY IMPLEMENTATION</span></div>
       <nav id="fileTree" class="tree" aria-label="CIRVEX die index"></nav>
       <footer class="repo-foot"><span>X 00-03</span><span>Y 00-02</span><span>SELECT DIE FOR INSPECTION</span></footer>
     </section>
 
     <section class="notes" id="field-notes">
       <div class="label"><span>LAB NOTE 001</span> FROM THE FABRICATION DESK</div>
-      <p class="lead">CIRVEX gives an autonomous machine a way to identify a tool, limit what it can cost, record what happened and settle payment on Solana.</p>
+      <p class="lead">CIRVEX gives an autonomous machine a way to identify a tool, limit what it can cost, record what happened and settle payment on Elysium.</p>
       <div class="label project"><span>01</span> THE PROBLEM</div>
       <h2>One task should not require unlimited authority.</h2>
       <p>An agent may need a price, a report or one approved transaction. It should not need permanent access to an entire wallet or application. A useful capability needs a clear identity, an exact version and a limit that its owner can inspect before use.</p>
       <p>CIRVEX calls a reusable capability a Chip. A Machine is the account that chooses which Chip to install and who may report work for it. The onchain program does not run private tasks. It records the shared facts that another person should be able to inspect.</p>
       <div class="label project"><span>02</span> CHIP IDENTITY</div>
-      <p>A publisher creates a Chip under a program derived address. Each published revision has its own artifact digest and manifest digest. Revision numbers advance in order. Existing revisions cannot be silently overwritten, and a publisher can revoke one when necessary.</p>
+      <p>A publisher creates a Chip with a unique identifier. Each published revision has its own artifact digest and manifest digest. Revision numbers advance in order. Existing revisions cannot be silently overwritten, and a publisher can revoke one when necessary.</p>
       <p>Those digests identify bytes. They do not certify that the bytes are safe. Before installing a Chip, a Machine owner still needs to inspect the manifest, the publisher and the executable package.</p>
       <div class="label project"><span>03</span> INSTALLATION AND AUTHORITY</div>
-      <p>The owner creates a Machine account and chooses an operator. Installing a Chip pins one revision and its two digests. The installation also records an expiry, one SPL token mint, a maximum cost per job, a rolling window limit and a payment route.</p>
+      <p>The owner creates a Machine account and chooses an operator. Installing a Chip pins one revision and its two digests. The installation also records an expiry, one ERC-20 token address, a maximum cost per job, a rolling window limit and a payment route.</p>
       <p>The route has three distinct recipients: publisher, executor and protocol. Their shares must total 100 percent. The owner can revoke an installation or change the Machine operator. The operator cannot edit those limits.</p>
       <div class="label project"><span>04</span> A JOB AND ITS RECEIPT</div>
       <p>Work can happen away from the public ledger, where private input does not need to be exposed. An authorized operator then submits an invocation identifier, input digest, output digest and measured cost. The program checks the installed revision, expiry, per job ceiling and rolling budget before it creates a receipt.</p>
       <p>The receipt is unique to that installation and invocation identifier, which prevents the same job from being recorded twice. It identifies the reporter and committed route. It is an attributable statement from an authorized operator, not cryptographic proof that the private computation was correct.</p>
       <div class="label project"><span>05</span> SETTLEMENT</div>
-      <p>A receipt can be settled only once. The program verifies the payment mint, the Machine controlled token vault and each recipient token account. It computes the committed split and transfers the exact cost through the SPL Token interface. The remaining rounding unit goes to the protocol recipient so the parts always add up.</p>
+      <p>A receipt can be settled only once. The design binds settlement to the approved token contract, the Machine’s vault and the agreed recipient addresses. It splits the exact cost using ERC-20 transfers. The remaining rounding unit goes to the protocol recipient so the parts always add up.</p>
       <div class="label project"><span>06</span> WHAT THE SOURCE SHOWS</div>
-      <p>The board above maps each component to the actual Anchor program. Select a Chip to jump to the instruction or account definition responsible for that behavior. The source browser reads repository files at build time; it does not contain a separate handwritten version of the protocol.</p>
-      <p>The program compiles and its unit tests pass in GitHub Actions. The Solana program has not been deployed to a public cluster. The token CA shown in the header is separate from the program ID and does not establish protocol deployment. The current code does not include a hardened private execution sandbox or an independent proof of offchain results. Those boundaries are stated plainly because they matter.</p>
+      <p>The board above shows the Elysium design. Select a Chip to inspect the corresponding behavior in the archived prototype. The source browser shows the repository files for that prototype.</p>
+      <p>The archived prototype has its own build and tests. An Elysium protocol deployment is not shown here. The token CA in the header is separate from the protocol contracts. The current code does not include a hardened private execution sandbox or an independent proof of offchain results. Those boundaries are stated plainly because they matter.</p>
       <div class="label project"><span>07</span> THE DIRECTION</div>
       <p>I want the next step to be a real end to end flow: a Machine installs a useful Chip, the job runs under narrow local permissions, the result is reported, and a recipient receives payment. The questions still open are how to verify private work, how to audit the executor and how to make a permission understandable before a user signs it.</p>
       <p>I would rather have a small system people can inspect and use than a long catalog of capabilities that only sounds impressive. That is the standard I want CIRVEX to meet.</p>
-      <div class="tags"><span>SOLANA</span><span>ANCHOR</span><span>EXPLICIT AUTHORITY</span><span>RECEIPTS</span><span>SPL TOKEN</span></div>
+      <div class="tags"><span>ELYSIUM</span><span>EVM</span><span>EXPLICIT AUTHORITY</span><span>RECEIPTS</span><span>ERC-20</span></div>
       <p class="signature">CIRVEX lab note 001 / written from the implementation / September 2026</p>
     </section>
   </aside>
@@ -221,14 +221,14 @@
       <div class="work-actions"><button id="downloadButton">DOWNLOAD</button><button id="copyButton">COPY</button></div>
     </header>
     <div class="toolbar"><span id="languageLabel">SPECIFICATION</span><span id="objectState">SOURCE / VERIFIED</span><span id="lineCount">-- LINES</span><span>UTF-8</span></div>
-    <div class="source-summary"><b>WHAT THIS FILE DOES</b><span id="sourceSummary">Onchain Chip registry, bounded installations, receipts and SPL token settlement.</span></div>
-    <div class="code-scroll" id="codeScroll"><pre id="codeView"><code>Loading Solana program...</code></pre></div>
-    <footer class="work-foot"><span>DIE INSPECTION STATION IS-04</span><span id="loadState">SCANNING DIE</span><span>SOLANA PROGRAM / SPL SETTLEMENT</span></footer>
+    <div class="source-summary"><b>WHAT THIS FILE DOES</b><span id="sourceSummary">Archived prototype for the Chip registry, bounded installations, receipts and settlement.</span></div>
+    <div class="code-scroll" id="codeScroll"><pre id="codeView"><code>Loading prototype source…</code></pre></div>
+    <footer class="work-foot"><span>DIE INSPECTION STATION IS-04</span><span id="loadState">SCANNING DIE</span><span>PROTOTYPE SOURCE ARCHIVE</span></footer>
   </main>
 </div>
 </main>
 <div class="toast" id="toast">OBJECT COPIED TO CLIPBOARD</div>
-<script src="./source-data.js"></script>
-<script src="./app.js"></script>
+<script src="./source-data.js?v=elysium"></script>
+<script src="./app.js?v=elysium"></script>
 </body>
 </html>
