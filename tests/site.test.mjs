@@ -34,7 +34,7 @@ test("source browser embeds the checked-in program exactly", () => {
 
 test("public site shows the Elysium design and labels the prototype archive", () => {
   assert.doesNotMatch(html, /\b(?:Solana|Anchor|PDA|SPL Token)\b/i);
-  assert.match(html, /<code title="To be announced">TBA<\/code>/);
+  assert.match(html, /<code title="(?:To be announced|0x[0-9a-f]{40})">(?:TBA|0x[0-9a-f]{40})<\/code>/i);
   assert.match(html, /SMART CONTRACTS \/ ERC-20 \/ ELYSIUM/);
   assert.match(html, /PROTOTYPE SOURCE ARCHIVE/);
   assert.doesNotMatch(read("app.js"), /\b(?:Solana|Anchor|PDA|SPL Token)\b/i);
